@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEGUA NEW CLUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --white: #ffffff;
+    --black: #000000;
+    --gray-900: #0a0a0a;
+    --gray-800: #111111;
+    --gray-700: #1a1a1a;
+    --gray-600: #222222;
+    --gray-400: #444444;
+    --gray-200: #888888;
+    --gray-100: #cccccc;
+    --glow: rgba(255,255,255,0.08);
+    --glow-strong: rgba(255,255,255,0.15);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 2px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gray-400); }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: transparent;
+    transition: background 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-logo svg {
+    width: 28px;
+    height: 28px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .nav-logo:hover svg {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
+  }
+
+  .nav-wordmark {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    color: var(--white);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray-200);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--white);
+    transition: all 0.3s ease;
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.98);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-menu.open {
+    display: flex;
+    opacity: 1;
+  }
+
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.3s;
+  }
+
+  .mobile-menu a:hover { opacity: 0.5; }
+
+  /* ===== HERO ===== */
+  #hero {
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Animated background rays */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 70%);
+    animation: pulse-bg 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse-bg {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  /* Scanline overlay */
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.008) 3px,
+      rgba(255,255,255,0.008) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Floating particles */
+  .particle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: float-up linear infinite;
+  }
+
+  @keyframes float-up {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) translateX(var(--dx, 20px)); opacity: 0; }
+  }
+
+  /* Butterfly */
+  .butterfly-hero {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 2rem;
+    transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: default;
+  }
+
+  .butterfly-hero svg {
+    width: clamp(80px, 15vw, 140px);
+    height: clamp(80px, 15vw, 140px);
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.3));
+    animation: butterfly-float 4s ease-in-out infinite;
+  }
+
+  @keyframes butterfly-float {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+  }
+
+  .butterfly-hero.fly-away {
+    transform: translateY(-120px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Hero content */
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease 0.2s;
+    padding: 0 1.5rem;
+  }
+
+  .hero-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 12vw, 10rem);
+    letter-spacing: 0.12em;
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gray-200);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.08);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .btn-primary:hover::before { transform: scaleX(1); }
+  .btn-primary:hover {
+    border-color: rgba(255,255,255,0.7);
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+    opacity: 0.4;
+  }
+
+  .scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--white), transparent);
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-line {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    51% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+    100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 6rem 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: 100%;
+    padding: 6rem 0;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== SECTION LABELS ===== */
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 3rem;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    width: 100%;
+    height: 0.5px;
+    background: rgba(255,255,255,0.06);
+    margin: 0 auto;
+  }
+
+  /* ===== SERATE CARDS ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .event-card {
+    background: var(--black);
+    padding: 2rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    transition: border-color 0.3s ease;
+    pointer-events: none;
+  }
+
+  .event-card:hover {
+    background: var(--gray-900);
+  }
+
+  .event-card:hover::after {
+    border-color: rgba(255,255,255,0.12);
+    box-shadow: inset 0 0 30px rgba(255,255,255,0.03);
+  }
+
+  .card-type {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .card-name {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+
+  .meta-label {
+    color: var(--gray-400);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.62rem;
+    font-weight: 500;
+  }
+
+  .meta-value {
+    color: var(--gray-100);
+    font-size: 0.8rem;
+  }
+
+  .card-desc {
+    font-size: 0.8rem;
+    color: var(--gray-200);
+    line-height: 1.6;
+    font-style: italic;
+    border-top: 0.5px solid rgba(255,255,255,0.08);
+    padding-top: 1rem;
+  }
+
+  .card-djs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.8rem 0;
+  }
+
+  .dj-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-200);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    padding: 3px 8px;
+    font-weight: 500;
+  }
+
+  /* ===== PRENOTAZIONE ===== */
+  .booking-section {
+    background: var(--gray-900);
+    border-top: 0.5px solid rgba(255,255,255,0.06);
+    border-bottom: 0.5px solid rgba(255,255,255,0.06);
+  }
+
+  .booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .booking-text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4rem);
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+
+  .booking-text p {
+    color: var(--gray-200);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-field label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    background: transparent;
+    border: 0.5px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    padding: 0.8rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: rgba(255,255,255,0.5);
+  }
+
+  .form-field select option { background: #111; }
+
+  .form-field textarea { resize: none; height: 80px; }
+
+  .btn-submit {
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    padding: 1rem 2rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+
+  .btn-submit:hover {
+    background: var(--gray-100);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(255,255,255,0.1);
+  }
+
+  .btn-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--gray-200);
+    padding: 0.8rem 2rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-body);
+    width: 100%;
+    text-decoration: none;
+  }
+
+  .btn-whatsapp:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+
+  /* ===== CONTATTI ===== */
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    margin-top: 2rem;
+  }
+
+  .contact-card {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: background 0.3s ease;
+  }
+
+  .contact-card:hover { background: var(--gray-900); }
+
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 0.5rem;
+    opacity: 0.4;
+  }
+
+  .contact-type {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+
+  .contact-number {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  .contact-desc {
+    font-size: 0.78rem;
+    color: var(--gray-400);
+    line-height: 1.5;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 0.5px solid rgba(255,255,255,0.08);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .footer-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .footer-logo svg {
+    width: 36px;
+    height: 36px;
+    opacity: 0.6;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+  }
+
+  .footer-logo:hover svg {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.4));
+  }
+
+  .footer-wordmark {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    color: var(--gray-400);
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-socials a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    cursor: pointer;
+  }
+
+  .footer-socials a:hover { color: var(--white); }
+
+  .footer-copy {
+    font-size: 0.65rem;
+    color: var(--gray-600);
+    letter-spacing: 0.1em;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--white);
+    color: var(--black);
+    padding: 0.8rem 1.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    section { padding: 4rem 1.5rem; }
+    .section-inner { padding: 0 1.5rem; }
+
+    .booking-layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .contacts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cards-grid { grid-template-columns: 1fr; }
+
+    footer { padding: 2rem 1.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title { letter-spacing: 0.06em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="scrollTo('#hero')">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Geometric butterfly -->
+      <g id="nav-butterfly">
+        <!-- Left wing top -->
+        <path d="M30 28 L4 8 L12 28 Z" fill="white" opacity="0.9"/>
+        <!-- Left wing bottom -->
+        <path d="M30 32 L2 44 L14 32 Z" fill="white" opacity="0.7"/>
+        <!-- Right wing top -->
+        <path d="M30 28 L56 8 L48 28 Z" fill="white" opacity="0.9"/>
+        <!-- Right wing bottom -->
+        <path d="M30 32 L58 44 L46 32 Z" fill="white" opacity="0.7"/>
+        <!-- Body -->
+        <path d="M29 22 L31 22 L32 38 L30 40 L28 38 Z" fill="white"/>
+        <!-- Head dot -->
+        <circle cx="30" cy="20" r="2" fill="white"/>
+      </g>
+    </svg>
+    <span class="nav-wordmark">AEGUA</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a onclick="scrollTo('#hero')">Home</a></li>
+    <li><a onclick="scrollTo('#serate')">Serate</a></li>
+    <li><a onclick="scrollTo('#prenota')">Prenota</a></li>
+    <li><a onclick="scrollTo('#contatti')">Contatti</a></li>
+  </ul>
+
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span id="h1"></span>
+    <span id="h2"></span>
+    <span id="h3"></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="closeMenu(); scrollTo('#hero')">HOME</a>
+  <a onclick="closeMenu(); scrollTo('#serate')">SERATE</a>
+  <a onclick="closeMenu(); scrollTo('#prenota')">PRENOTA</a>
+  <a onclick="closeMenu(); scrollTo('#contatti')">CONTATTI</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="section-full" style="padding:0;">
+  <div id="hero-inner" style="height:100vh; min-height:600px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;">
+
+    <!-- Animated bg -->
+    <div class="hero-bg"></div>
+    <div class="scanlines"></div>
+
+    <!-- Particles will be injected by JS -->
+    <div id="particles"></div>
+
+    <!-- Butterfly -->
+    <div class="butterfly-hero" id="butterfly-hero">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="hero-butterfly-g">
+          <!-- Left wing top - sharp geometric -->
+          <path d="M60 54 L8 14 L22 54 Z" fill="white" opacity="0.95"/>
+          <!-- Left wing inner detail -->
+          <path d="M60 54 L16 22 L24 48 Z" fill="black" opacity="0.3"/>
+          <!-- Left wing bottom -->
+          <path d="M60 66 L4 88 L26 66 Z" fill="white" opacity="0.8"/>
+          <!-- Left wing bottom inner -->
+          <path d="M60 66 L10 84 L26 66 Z" fill="black" opacity="0.2"/>
+
+          <!-- Right wing top - sharp geometric -->
+          <path d="M60 54 L112 14 L98 54 Z" fill="white" opacity="0.95"/>
+          <!-- Right wing inner detail -->
+          <path d="M60 54 L104 22 L96 48 Z" fill="black" opacity="0.3"/>
+          <!-- Right wing bottom -->
+          <path d="M60 66 L116 88 L94 66 Z" fill="white" opacity="0.8"/>
+          <!-- Right wing bottom inner -->
+          <path d="M60 66 L110 84 L94 66 Z" fill="black" opacity="0.2"/>
+
+          <!-- Body -->
+          <path d="M58 42 L62 42 L63 78 L60 82 L57 78 Z" fill="white"/>
+          <!-- Head -->
+          <circle cx="60" cy="39" r="4" fill="white"/>
+          <!-- Antennae -->
+          <path d="M59 36 Q54 26 48 22" stroke="white" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M61 36 Q66 26 72 22" stroke="white" stroke-width="1" fill="none" opacity="0.6"/>
+          <circle cx="48" cy="22" r="1.5" fill="white" opacity="0.6"/>
+          <circle cx="72" cy="22" r="1.5" fill="white" opacity="0.6"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Hero text (starts hidden, reveals after scroll) -->
+    <div class="hero-content" id="hero-content">
+      <h1 class="hero-title">AEGUA<br>NEW CLUB</h1>
+      <p class="hero-sub">Non una serata. Un'emozione che non dimentichi.</p>
+      <a class="btn-primary" onclick="scrollTo('#serate')">Scopri le serate</a>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint" id="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERATE -->
+<div id="serate" class="section-full" style="padding:6rem 0;">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">// Prossimi eventi</p>
+      <h2 class="section-title">Le nostre serate<br>non sono mai uguali</h2>
+    </div>
+  </div>
+
+  <div class="cards-grid reveal" style="margin-top:1px;">
+
+    <div class="event-card">
+      <p class="card-type">// 14 Giugno 2025</p>
+      <h3 class="card-name">TRAP NIGHT</h3>
+      <div class="card-meta">
+        <div class="card-meta-row">
+          <span class="meta-label">Orario</span>
+          <span class="meta-value">23:00 – 05:00</span>
+        </div>
+        <div class="card-meta-row">
+          <span class="meta-label">Dress Code</span>
+          <span class="meta-value">All Black</span>
+        </div>
+      </div>
+      <div class="card-djs">
+        <span class="dj-tag">DJ KAL</span>
+        <span class="dj-tag">MARCO VIBE</span>
+        <span class="dj-tag">LUCA NIGHT</span>
+      </div>
+      <p class="card-desc">Bass che senti nel petto. Una notte che resta.</p>
+    </div>
+
+    <div class="event-card">
+      <p class="card-type">// 21 Giugno 2025</p>
+      <h3 class="card-name">POP INVASION</h3>
+      <div class="card-meta">
+        <div class="card-meta-row">
+          <span class="meta-label">Orario</span>
+          <span class="meta-value">22:30 – 04:30</span>
+        </div>
+        <div class="card-meta-row">
+          <span class="meta-label">Dress Code</span>
+          <span class="meta-value">Street Luxury</span>
+        </div>
+      </div>
+      <div class="card-djs">
+        <span class="dj-tag">DJ SOFIA R.</span>
+        <span class="dj-tag">THE ONE</span>
+      </div>
+      <p class="card-desc">I tuoi brani preferiti, il volume al massimo.</p>
+    </div>
+
+    <div class="event-card">
+      <p class="card-type">// 28 Giugno 2025</p>
+      <h3 class="card-name">AEGUA SPECIAL</h3>
+      <div class="card-meta">
+        <div class="card-meta-row">
+          <span class="meta-label">Orario</span>
+          <span class="meta-value">23:30 – 06:00</span>
+        </div>
+        <div class="card-meta-row">
+          <span class="meta-label">Dress Code</span>
+          <span class="meta-value">Neon Vibes</span>
+        </div>
+      </div>
+      <div class="card-djs">
+        <span class="dj-tag">ARIA</span>
+        <span class="dj-tag">DJ PHANTOM</span>
+        <span class="dj-tag">ZERO</span>
+      </div>
+      <p class="card-desc">Non te lo aspetti. Non lo dimentichi. Mai.</p>
+    </div>
+
+    <div class="event-card">
+      <p class="card-type">// 5 Luglio 2025</p>
+      <h3 class="card-name">SUMMER RAVE</h3>
+      <div class="card-meta">
+        <div class="card-meta-row">
+          <span class="meta-label">Orario</span>
+          <span class="meta-value">23:00 – 06:00</span>
+        </div>
+        <div class="card-meta-row">
+          <span class="meta-label">Dress Code</span>
+          <span class="meta-value">White Only</span>
+        </div>
+      </div>
+      <div class="card-djs">
+        <span class="dj-tag">DJ NINO</span>
+        <span class="dj-tag">SABRINA S.</span>
+      </div>
+      <p class="card-desc">L'estate entra dal tetto e non se ne va più.</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PRENOTAZIONE -->
+<div id="prenota" class="booking-section section-full">
+  <div class="section-inner" style="padding-top:6rem; padding-bottom:6rem;">
+    <div class="booking-layout">
+
+      <div class="booking-text reveal">
+        <p class="section-label">// Riserva il tuo posto</p>
+        <h2>Prenota<br>il tuo tavolo</h2>
+        <p>Riserva il tuo posto in 30 secondi – zero code, solo emozioni. Scrivici o compila il form: ci occupiamo noi di tutto il resto.</p>
+        <a class="btn-whatsapp" href="#" onclick="showToast('Apertura WhatsApp...')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Contattaci su WhatsApp
+        </a>
+      </div>
+
+      <div class="booking-form reveal">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Nome</label>
+            <input type="text" placeholder="Il tuo nome" id="f-nome">
+          </div>
+          <div class="form-field">
+            <label>Persone</label>
+            <select id="f-persone">
+              <option value="">Quante persone?</option>
+              <option>2 persone</option>
+              <option>4 persone</option>
+              <option>6 persone</option>
+              <option>8+ persone</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Serata</label>
+          <select id="f-data">
+            <option value="">Scegli la serata</option>
+            <option>14 Giugno – Trap Night</option>
+            <option>21 Giugno – Pop Invasion</option>
+            <option>28 Giugno – Aegua Special</option>
+            <option>5 Luglio – Summer Rave</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Messaggio (opzionale)</label>
+          <textarea id="f-msg" placeholder="Richieste speciali, tavolo VIP..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">Prenota ora →</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTATTI -->
+<div id="contatti" style="padding:6rem 0;">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">// Siamo qui per te</p>
+      <h2 class="section-title">Contatti</h2>
+    </div>
+
+    <div class="contacts-grid reveal">
+
+      <div class="contact-card">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14v2.92z" transform="translate(1,1) scale(0.9)"/>
+        </svg>
+        <p class="contact-type">Informazioni generali</p>
+        <p class="contact-number">+39 333 123 4567</p>
+        <p class="contact-desc">Per info su serate, dress code e programma eventi.</p>
+      </div>
+
+      <div class="contact-card">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <p class="contact-type">Prenotazioni tavoli</p>
+        <p class="contact-number">+39 333 765 4321</p>
+        <p class="contact-desc">Prenota il tuo tavolo e assicurati il tuo posto.</p>
+      </div>
+
+      <div class="contact-card">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <p class="contact-type">VIP & Hospitality</p>
+        <p class="contact-number">+39 333 987 6543</p>
+        <p class="contact-desc">Servizi VIP, bottle service e esperienze esclusive.</p>
+      </div>
+
+    </div>
+
+    <!-- Map placeholder / address -->
+    <div class="reveal" style="margin-top:3rem; padding:2rem; border:0.5px solid rgba(255,255,255,0.08); text-align:center;">
+      <p class="section-label" style="margin-bottom:0.5rem;">// Dove siamo</p>
+      <p style="font-family:var(--font-display); font-size:1.5rem; letter-spacing:0.1em;">VIA DELLA NOTTE 21 – CITY CENTER</p>
+      <p style="color:var(--gray-400); font-size:0.8rem; margin-top:0.5rem;">Aperto Venerdì e Sabato · 23:00 – 06:00</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo" onclick="scrollTo('#hero')" style="cursor:pointer;">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 27 L4 8 L12 27 Z" fill="white" opacity="0.9"/>
+      <path d="M30 33 L2 46 L14 33 Z" fill="white" opacity="0.7"/>
+      <path d="M30 27 L56 8 L48 27 Z" fill="white" opacity="0.9"/>
+      <path d="M30 33 L58 46 L46 33 Z" fill="white" opacity="0.7"/>
+      <path d="M29 21 L31 21 L32 39 L30 41 L28 39 Z" fill="white"/>
+      <circle cx="30" cy="19" r="2" fill="white"/>
+    </svg>
+    <span class="footer-wordmark">AEGUA NEW CLUB</span>
+  </div>
+
+  <div class="footer-socials">
+    <a onclick="showToast('Instagram')">Instagram</a>
+    <a onclick="showToast('TikTok')">TikTok</a>
+    <a onclick="showToast('Spotify')">Spotify</a>
+  </div>
+
+  <p class="footer-copy">© 2025 Aegua New Club – Tutti i diritti riservati</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // === SCROLL FUNCTIONS ===
+  function scrollTo(id) {
+    const el = document.querySelector(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // === NAVBAR SCROLL ===
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // === BUTTERFLY FLY AWAY ===
+  const butterfly = document.getElementById('butterfly-hero');
+  const heroContent = document.getElementById('hero-content');
+  const scrollHint = document.getElementById('scroll-hint');
+  let butterflyGone = false;
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const vh = window.innerHeight;
+
+    // Butterfly flies away after 5% scroll
+    if (scrollY > vh * 0.05 && !butterflyGone) {
+      butterfly.classList.add('fly-away');
+      butterflyGone = true;
+
+      // Reveal hero content
+      setTimeout(() => {
+        heroContent.classList.add('visible');
+        scrollHint.style.opacity = '0';
+      }, 400);
+    } else if (scrollY <= vh * 0.02 && butterflyGone) {
+      butterfly.classList.remove('fly-away');
+      butterflyGone = false;
+      heroContent.classList.remove('visible');
+      scrollHint.style.opacity = '0.4';
+    }
+  });
+
+  // === PARTICLES ===
+  const particleContainer = document.getElementById('particles');
+  function createParticle() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const x = Math.random() * 100;
+    const dur = 8 + Math.random() * 12;
+    const dx = (Math.random() - 0.5) * 60;
+    const size = Math.random() > 0.7 ? '2px' : '1px';
+    p.style.cssText = `left:${x}%;bottom:0;width:${size};height:${size};
+      --dx:${dx}px;animation-duration:${dur}s;animation-delay:${Math.random() * 8}s;`;
+    particleContainer.appendChild(p);
+    setTimeout(() => p.remove(), (dur + 8) * 1000);
+  }
+
+  for (let i = 0; i < 20; i++) createParticle();
+  setInterval(createParticle, 2000);
+
+  // === REVEAL ON SCROLL ===
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // === MOBILE MENU ===
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    const menu = document.getElementById('mobileMenu');
+    const h1 = document.getElementById('h1');
+    const h2 = document.getElementById('h2');
+    const h3 = document.getElementById('h3');
+    if (menuOpen) {
+      menu.classList.add('open');
+      h1.style.transform = 'rotate(45deg) translate(5px, 5px)';
+      h2.style.opacity = '0';
+      h3.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+    } else {
+      closeMenu();
+    }
+  }
+
+  function closeMenu() {
+    menuOpen = false;
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('h1').style.transform = '';
+    document.getElementById('h2').style.opacity = '';
+    document.getElementById('h3').style.transform = '';
+  }
+
+  // === FORM SUBMIT ===
+  function submitForm() {
+    const nome = document.getElementById('f-nome').value;
+    const data = document.getElementById('f-data').value;
+    if (!nome || !data) {
+      showToast('Compila nome e serata');
+      return;
+    }
+    showToast('Prenotazione inviata! Ti contatteremo presto.');
+    document.getElementById('f-nome').value = '';
+    document.getElementById('f-persone').value = '';
+    document.getElementById('f-data').value = '';
+    document.getElementById('f-msg').value = '';
+  }
+
+  // === TOAST ===
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+</script>
+
+</body>
+</html>
